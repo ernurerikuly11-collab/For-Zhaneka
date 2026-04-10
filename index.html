@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Жанека</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f7b2bd;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+            transition: background-color 0.5s ease;
+        }
+
+        #mainContent {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: clamp(24px, 6vw, 40px);
+            color: #333;
+            margin-bottom: 10px;
+            z-index: 100;
+        }
+
+        p {
+            font-size: clamp(18px, 4vw, 24px);
+            color: #444;
+            margin-bottom: 40px;
+            z-index: 100;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 250px;
+            width: 100%;
+            position: relative;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            transition: transform 0.2s ease-out, background-color 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 30px;
+            font-size: 20px;
+            min-width: 120px;
+            z-index: 50;
+            position: relative;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            padding: 15px 30px;
+            font-size: 20px;
+            min-width: 100px;
+            position: absolute;
+            z-index: 60;
+            touch-action: none;
+            transition: opacity 0.5s ease;
+        }
+
+        #successMessage {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 200;
+            background-color: #ff85a1;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .heart-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+
+        .message-text {
+            font-size: 40px;
+            color: white;
+            font-weight: bold;
+            padding: 0 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContent">
+        <h1>Жанека ❤️</h1>
+        <p>Будешь ли ты моей подругой?</p>
+        
+        <div class="buttons-container">
+            <button id="yesBtn">Да</button>
+            <button id="noBtn" style="top: 50%; left: 65%; transform: translate(-50%, -50%);">Нет</button>
+        </div>
+    </div>
+
+    <div id="successMessage">
+        <div class="heart-icon">🥳</div>
+        <div class="message-text">Япиии!</div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContent = document.getElementById('mainContent');
+        const successMessage = document.getElementById('successMessage');
+
+        let yesScale = 1;
+
+        function handleNoInteraction() {
+            // Кнопка "Да" растет
+            yesScale += 0.5;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Если "Да" стала огромной
+            if (yesScale > 4.5) {
+                noBtn.style.opacity = '0';
+                setTimeout(() => {
+                    noBtn.style.display = 'none';
+                }, 500);
+                
+                yesBtn.style.position = 'fixed';
+                yesBtn.style.top = '0';
+                yesBtn.style.left = '0';
+                yesBtn.style.width = '100vw';
+                yesBtn.style.height = '100vh';
+                yesBtn.style.transform = 'none';
+                yesBtn.style.borderRadius = '0';
+                yesBtn.style.zIndex = '150';
+                yesBtn.style.fontSize = '40px';
+            } else {
+                // Кнопка "Нет" убегает
+                const padding = 80;
+                const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+                const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+                const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                noBtn.style.position = 'fixed';
+                noBtn.style.transform = 'none';
+            }
+        }
+
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleNoInteraction();
+        });
+
+        noBtn.addEventListener('mouseover', handleNoInteraction);
+
+        yesBtn.addEventListener('click', () => {
+            successMessage.style.display = 'flex';
+        });
+    </script>
+
+</body>
+</html>
